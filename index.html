@@ -1,0 +1,521 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Mr. Introvert — Short Film Portfolio</title>
+
+  <!-- Modern sans-serif font (Poppins). Replace if you need no external requests. -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==========================
+       VARIABLES & GLOBAL RESET
+       ========================== */
+    :root{
+      --bg:#fbfdff;
+      --card:#ffffffcc;
+      --glass: rgba(255,255,255,0.7);
+      --muted:#6b7280;
+      --accent-1: linear-gradient(135deg,#ffd6e0 0%, #c3f0ff 50%, #ffd3a5 100%);
+      --accent-2: linear-gradient(135deg,#bde4ff 0%, #f7d6ff 100%);
+      --primary:#0f172a;
+      --radius:14px;
+      --shadow: 0 10px 30px rgba(16,24,40,0.08);
+      --glass-border: rgba(255,255,255,0.6);
+      --max-width:1200px;
+      --focus: 3px solid rgba(59,130,246,0.18);
+      --ease: cubic-bezier(.2,.9,.3,1);
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+      color:var(--primary);
+     /* background: linear-gradient(#ffebe2 100%); */
+     background: #EEAECA;
+background: radial-gradient(circle, rgba(238, 174, 202, 1) 0%, rgba(148, 187, 233, 1) 100%);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Utility container */
+    .wrap{max-width:var(--max-width);margin:0 auto;padding:40px 24px}
+
+    /* VISUAL HIERARCHY */
+    h1,h2,h3{margin:0}
+    .movie-title{font-size:clamp(28px,4.2vw,56px);font-weight:800;letter-spacing:-1px}
+    .section-title{font-size:clamp(20px,2.2vw,28px);font-weight:700}
+    p.lead{color:var(--muted);font-weight:500}
+
+    /* ======== HERO ======== */
+    .hero{
+      min-height:calc(100vh - 24px);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      position:relative;
+      padding:48px 16px;
+      overflow:hidden;
+    }
+
+    .hero-grid{display:grid;grid-template-columns:1fr 480px;gap:2.5rem;align-items:center;width:100%;max-width:1200px}
+
+    .hero-copy{padding:28px;background:linear-gradient(180deg, rgba(255,255,255,0.85), rgba(255,255,255,0.72));border-radius:14px;box-shadow:var(--shadow)}
+
+    .poster{
+      background:var(--accent-1);
+      border-radius:20px;
+      padding:28px;
+      box-shadow: var(--shadow);
+      transform-origin:center;
+      transition:transform .45s var(--ease), box-shadow .3s;
+      position:relative;overflow:hidden;min-height:420px;display:flex;flex-direction:column;justify-content:flex-end;
+    }
+    .poster:after{ /* subtle gradient overlay */
+      content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%, rgba(0,0,0,0.03) 100%);border-radius:20px;pointer-events:none;
+    }
+    .poster:hover{transform:translateY(-8px) rotate(-0.6deg)}
+
+    .poster-title{font-weight:700;font-size:28px;margin:0 0 6px}
+    .poster-tag{font-weight:600;color:var(--muted);letter-spacing:0.6px}
+
+    .cta-row{display:flex;gap:12px;margin-top:18px}
+    .btn{background:#0b1220;color:#fff;padding:10px 14px;border-radius:12px;border:0;cursor:pointer;font-weight:600;box-shadow:0 8px 20px rgba(11,18,32,0.08)}
+    .btn.ghost{background:transparent;color:var(--primary);border:1px solid rgba(16,24,40,0.06)}
+    .btn:focus{outline:none;box-shadow:var(--focus)}
+
+    /* Poster SVG wrapper */
+    .poster-visual{position:absolute;inset:20px;display:flex;align-items:center;justify-content:center;pointer-events:none}
+
+    /* ======= ABOUT ======= */
+    section{padding:72px 0}
+
+    .about-grid{display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center}
+    .about-card{background:var(--card);padding:20px;border-radius:12px;box-shadow:var(--shadow);overflow:hidden}
+
+    .reveal-img{height:300px;border-radius:12px;display:block;background:linear-gradient(180deg,#ffe7ef,#cfeeff);position:relative;overflow:hidden}
+    .reveal-img .inner{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:24px;color:var(--primary);opacity:0;transform:translateY(24px);transition:opacity .85s var(--ease), transform .85s var(--ease)}
+
+    /* ======= UPDATES ======= */
+    .updates{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .update-card{background:var(--glass);padding:18px;border-radius:12px;backdrop-filter: blur(6px);border:1px solid rgba(255,255,255,0.6)}
+    .update-card h4{margin:0 0 6px}
+    .date{font-size:13px;color:var(--muted)}
+
+    /* timeline variant */
+    .timeline{position:relative;padding-left:18px}
+    .timeline:before{content:'';position:absolute;left:6px;top:0;bottom:0;width:2px;background:linear-gradient(180deg,#ffd6e0,#c3f0ff);border-radius:6px}
+
+    /* ======= CAST & CREW ======= */
+    .team-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+    .member{background:#fff;padding:16px;border-radius:12px;box-shadow:var(--shadow);display:flex;gap:12px;align-items:center;transition:transform .28s, box-shadow .28s}
+    .member:hover{transform:translateY(-8px)}
+    .avatar{width:64px;height:64px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:700}
+    .role{font-size:13px;color:var(--muted)}
+
+    /* ======= SOCIALS ======= */
+    .socials{display:flex;gap:12px}
+    .socials a{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:12px;background:var(--accent-2);text-decoration:none;color:var(--primary);font-weight:700;box-shadow:var(--shadow)}
+
+    /* ======= CONTACT ======= */
+    .contact-grid{display:grid;grid-template-columns:1fr 380px;gap:22px}
+    form{background:var(--card);padding:20px;border-radius:12px;box-shadow:var(--shadow)}
+    .field{display:flex;flex-direction:column;margin-bottom:12px}
+    .field label{font-size:13px;color:var(--muted);margin-bottom:6px}
+    .field input,.field textarea{padding:12px;border-radius:10px;border:1px solid rgba(16,24,40,0.06);outline:none;font-family:inherit}
+    .field textarea{min-height:120px;resize:vertical}
+
+    /* success message */
+    .notice{padding:12px;border-radius:10px;background:#ecfdf5;color:#064e3b;border:1px solid rgba(4,120,87,0.08);display:none}
+
+    /* ======= FOOTER ======= */
+    footer{padding:24px 0;border-top:1px solid rgba(16,24,40,0.04)}
+    .footer-row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+
+    /* ======= RESPONSIVE ======= */
+    @media (max-width:1100px){
+      .hero-grid{grid-template-columns:1fr 380px}
+      .about-grid{grid-template-columns:1fr}
+      .contact-grid{grid-template-columns:1fr}
+      .updates{grid-template-columns:repeat(2,1fr)}
+      .team-grid{grid-template-columns:repeat(2,1fr)}
+    }
+    @media (max-width:700px){
+      .hero-grid{grid-template-columns:1fr}
+      .poster{min-height:320px}
+      .updates{grid-template-columns:1fr}
+      .team-grid{grid-template-columns:1fr}
+      .poster-visual{display:none}
+    }
+
+    /* subtle entrance animation helper classes */
+    .reveal{opacity:0;transform:translateY(28px);transition:opacity .85s var(--ease), transform .85s var(--ease)}
+    .reveal.visible{opacity:1;transform:none}
+
+    /* small accessibility focus styles */
+    a:focus, button:focus, input:focus, textarea:focus{outline:none;box-shadow:var(--focus)}
+
+  </style>
+</head>
+<body>
+
+  <!-- HERO SECTION -->
+  <header class="hero" id="home" aria-labelledby="hero-title">
+    <div class="hero-grid wrap">
+
+      <!-- Left: Copy -->
+      <div class="hero-copy reveal" data-reveal>
+        <p class="poster-tag">Short Film — 2025</p>
+        <h1 id="hero-title" class="movie-title">Mr. Introvert</h1>
+        <p class="lead">A gentle, intimate exploration of a quiet mind finding its voice. Poetic visuals, intimate performances, and a soundtrack that lingers.</p>
+
+        <div class="cta-row">
+          <button class="btn" id="watch-trailer" aria-haspopup="dialog">Watch Trailer</button>
+          <button class="btn ghost" id="get-updates">Get Updates</button>
+        </div>
+
+        <p style="margin-top:16px;color:var(--muted);font-size:14px">Runtime: 18m • Language: English • Format: Short Film</p>
+      </div>
+
+      <!-- Right: Poster / animated visual -->
+      <div class="poster reveal" data-reveal>
+        <!-- Animated poster area built with inline SVG for crispness and no external image dependency -->
+        <div class="poster-visual" aria-hidden="true">
+          <svg width="360" height="260" viewBox="0 0 360 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Film poster artwork">
+            <defs>
+              <linearGradient id="g1" x1="0" x2="1">
+                <stop offset="0%" stop-color="#ffd6e0"/>
+                <stop offset="50%" stop-color="#c3f0ff"/>
+                <stop offset="100%" stop-color="#ffd3a5"/>
+              </linearGradient>
+            </defs>
+            <rect width="360" height="260" rx="18" fill="url(#g1)" />
+            <text x="24" y="60" font-size="20" font-weight="700" fill="#071033">MR.</text>
+            <text x="24" y="110" font-size="40" font-weight="800" fill="#071033">INTROVERT</text>
+            <text x="24" y="150" font-size="12" fill="#071033">a short film by K. Joseph</text>
+            <circle cx="320" cy="30" r="22" fill="#ffffff22">
+              <animate attributeName="r" values="12;22;12" dur="6s" repeatCount="indefinite" />
+              <animate attributeName="opacity" values="0.2;0.6;0.2" dur="6s" repeatCount="indefinite" />
+            </circle>
+          </svg>
+        </div>
+
+        <div style="position:relative;z-index:2">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+            <div>
+              <div class="poster-title">Mr. Introvert</div>
+              <div class="poster-tag">A short film about quiet courage</div>
+            </div>
+            <div style="text-align:right;color:var(--muted);font-weight:600">2025</div>
+          </div>
+
+          <p style="margin:0;color:var(--primary);font-weight:500">When silence becomes voice — a reclusive young man discovers a way to share his story without words.</p>
+        </div>
+
+      </div>
+
+    </div>
+  </header>
+
+  <main class="wrap">
+
+    <!-- ABOUT SECTION -->
+    <section id="about" aria-labelledby="about-title">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px">
+        <div>
+          <h2 id="about-title" class="section-title" style="color: #fff;">About the Film</h2>
+          <p class="lead">Synopsis and creative approach — visual poetry, restrained dialogue, and a focus on small human moments.</p>
+        </div>
+        <div style="color:var(--muted);font-weight:600">Running Time: 18m</div>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-card reveal" data-reveal>
+          <p style="margin-top:0">Mr. Introvert follows Arjun, a softly spoken illustrator who finds an unexpected way to connect with a neighbor through anonymous sketches. Set across a single monsoon week, the film explores loneliness, the courage to be seen, and the small rituals that stitch lives together.</p>
+
+          <p style="margin-top:12px;color:var(--muted)">Director's note: The film was shot with natural light where possible and aims for a tactile, intimate aesthetic — frames that feel like a held breath.</p>
+        </div>
+
+        <div class="reveal-img reveal" data-reveal>
+          <!-- animated reveal content -->
+          <div class="inner" style="font-size: 20px;">Poster / Production Stills</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- UPDATES SECTION -->
+    <section id="updates" aria-labelledby="updates-title">
+      <h2 id="updates-title" class="section-title" style="color: #fff;">Updates</h2>
+      <p class="lead">Latest announcements, festival info, and screening dates.</p>
+
+      <div class="updates" style="margin-top:18px">
+        <article class="update-card reveal" data-reveal>
+          <h4>Official Selection — Lakeside Film Fest</h4>
+          <div class="date">Aug 10, 2025</div>
+          <p style="margin-top:10px;color:var(--muted)">Proud to share that Mr. Introvert will screen at the Lakeside Film Fest — Q&amp;A after the showing.</p>
+        </article>
+
+        <article class="update-card reveal" data-reveal>
+          <h4>Trailer Released</h4>
+          <div class="date">Jul 22, 2025</div>
+          <p style="margin-top:10px;color:var(--muted)">Watch the atmospheric trailer on our YouTube channel — sound on for best experience.</p>
+        </article>
+
+        <article class="update-card reveal" data-reveal>
+          <h4>Post-Production Complete</h4>
+          <div class="date">Jun 12, 2025</div>
+          <p style="margin-top:10px;color:var(--muted)">Color grading and sound mix finished — special thanks to the post team.</p>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- CAST & CREW -->
+    <section id="cast" aria-labelledby="cast-title">
+      <h2 id="cast-title" class="section-title" style="color: #fff;">Cast & Crew</h2>
+      <p class="lead">Selected profiles — hover cards for quick details.</p>
+
+      <div class="team-grid" style="margin-top:18px">
+        <!-- member (placeholder avatars with initials) -->
+        <div class="member reveal" data-reveal>
+          <div class="avatar" style="background:linear-gradient(135deg,#ffd6e0,#c3f0ff);">AJ</div>
+          <div>
+            <div style="font-weight:700">Arjun (Lead)</div>
+            <div class="role">Actor</div>
+          </div>
+        </div>
+
+        <div class="member reveal" data-reveal>
+          <div class="avatar" style="background:linear-gradient(135deg,#bde4ff,#f7d6ff);">ML</div>
+          <div>
+            <div style="font-weight:700">Maya L.</div>
+            <div class="role">Supporting Actor</div>
+          </div>
+        </div>
+
+        <div class="member reveal" data-reveal>
+          <div class="avatar" style="background:linear-gradient(135deg,#ffd3a5,#ffe7ef);">KJ</div>
+          <div>
+            <div style="font-weight:700">K. Joseph</div>
+            <div class="role">Director / Writer</div>
+          </div>
+        </div>
+
+        <div class="member reveal" data-reveal>
+          <div class="avatar" style="background:linear-gradient(135deg,#e6ffd6,#d6f7ff);">RS</div>
+          <div>
+            <div style="font-weight:700">R. Singh</div>
+            <div class="role">Cinematographer</div>
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- SOCIAL LINKS -->
+    <section id="socials" style="padding-top:48px" aria-labelledby="socials-title">
+      <h2 id="socials-title" class="section-title" style="color: #fff;">Follow</h2>
+      <p class="lead">Stay updated — bright buttons lead to socials and the trailer.</p>
+
+      <div style="margin-top:14px" class="socials">
+        <a href="#" aria-label="Instagram">IG</a>
+        <a href="#" aria-label="Facebook">FB</a>
+        <a href="#" aria-label="YouTube">YT</a>
+        <a href="#" aria-label="X (Twitter)">TW</a>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" style="padding-top:48px" aria-labelledby="contact-title">
+      <h2 id="contact-title" class="section-title" style="color: #fff;">Contact</h2>
+      <p class="lead">For screenings, press, or collaboration — reach out.</p>
+
+      <div class="contact-grid" style="margin-top:18px">
+        <form id="contactForm" class="reveal" data-reveal novalidate>
+          <div class="field">
+            <label for="name">Name</label>
+            <input id="name" name="name" placeholder="Your full name" required />
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" placeholder="you@email.com" required />
+          </div>
+          <div class="field">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" placeholder="How can we help?" required></textarea>
+          </div>
+
+          <div class="notice" id="formNotice" role="status" aria-live="polite">Message sent — thank you! We'll reply soon.</div>
+
+          <div style="display:flex;gap:10px;align-items:center;margin-top:12px">
+            <button type="submit" class="btn">Send Message</button>
+            <div style="color:var(--muted);font-size:13px">Or email: <a href="mailto:contact@mrintrovert.film">contact@mrintrovert.film</a></div>
+          </div>
+        </form>
+
+        <div class="about-card reveal" data-reveal>
+          <h4>Press & Bookings</h4>
+          <p style="margin-top:8px;color:var(--muted)">For festival bookings, press kits, and screening requests, email <a href="mailto:bookings@mrintrovert.film">bookings@mrintrovert.film</a>.</p>
+
+          <div style="margin-top:14px">
+            <strong>Producer</strong>
+            <div class="role" style="margin-top:6px">A. Kumar</div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="wrap footer-row">
+      <div style="color:var(--muted);font-size:14px">© 2025 Mr. Introvert. All rights reserved.</div>
+      <div style="display:flex;gap:12px;align-items:center">
+        <a href="#home" style="text-decoration:none;color:var(--muted);font-weight:600">Home</a>
+        <a href="#about" style="text-decoration:none;color:var(--muted);font-weight:600">About</a>
+        <a href="#contact" style="text-decoration:none;color:var(--muted);font-weight:600">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Trailer Modal (hidden by default) -->
+  <div id="trailerModal" role="dialog" aria-modal="true" aria-hidden="true" style="position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:24px;z-index:1200;visibility:hidden;opacity:0;transition:opacity .25s ease, visibility .25s;">
+    <div style="position:relative;max-width:900px;width:100%;border-radius:12px;overflow:hidden;box-shadow:var(--shadow);">
+      <button id="closeTrailer" aria-label="Close trailer" style="position:absolute;right:12px;top:12px;z-index:3;background:#fff;border-radius:8px;padding:8px;border:none;cursor:pointer;box-shadow:0 6px 18px rgba(11,18,32,0.06)">✕</button>
+      <!-- YouTube embed placeholder. Replace src with your trailer link -->
+      <iframe id="trailerFrame" width="100%" height="506" src="" title="Mr Introvert Trailer" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+    </div>
+  </div>
+
+  <script>
+    /* ================
+       INTERACTIVITY: Scroll reveal, form handler, small UX touches
+       - Uses only vanilla JS
+       ================ */
+
+    // Smooth scroll for in-page anchors
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', e=>{
+        // allow hrefs that point to top
+        const href = a.getAttribute('href');
+        if(href === '#') return;
+        e.preventDefault();
+        const id = href.slice(1);
+        const el = document.getElementById(id);
+        if(el) el.scrollIntoView({behavior:'smooth',block:'start'});
+      });
+    });
+
+    // IntersectionObserver to reveal elements on scroll (prefers-reduced-motion safe)
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const revealObserver = new IntersectionObserver((entries)=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting){
+          entry.target.classList.add('visible');
+          // special handling for reveal-img inner (delayed fade)
+          const inner = entry.target.querySelector('.inner');
+          if(inner){ setTimeout(()=> { inner.style.opacity=1; inner.style.transform='none'; },220); }
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    },{threshold:0.14});
+
+    if(!prefersReduced){
+      document.querySelectorAll('[data-reveal]').forEach(el=>revealObserver.observe(el));
+    } else {
+      // If user prefers reduced motion, make everything visible instantly
+      document.querySelectorAll('[data-reveal]').forEach(el=>el.classList.add('visible'));
+      document.querySelectorAll('.reveal .inner').forEach(i=>{ i.style.opacity=1; i.style.transform='none'; });
+    }
+
+    // Simple contact form handling — client-side only; shows an inline success message
+    const form = document.getElementById('contactForm');
+    const notice = document.getElementById('formNotice');
+    form.addEventListener('submit',(e)=>{
+      e.preventDefault();
+      const name = form.name.value.trim();
+      const email = form.email.value.trim();
+      const message = form.message.value.trim();
+      if(!name||!email||!message){
+        // basic validation
+        notice.style.display='block';
+        notice.textContent = 'Please fill all fields.';
+        notice.style.background='#fff4e5';
+        notice.style.color='#92400e';
+        setTimeout(()=>{ notice.style.display='none'; notice.textContent='Message sent — thank you! We\'ll reply soon.'; notice.style.background='#ecfdf5'; notice.style.color='#064e3b'; },2000);
+        return;
+      }
+      // mimic async submission
+      const btn = form.querySelector('button');
+      const old = btn.textContent;
+      btn.textContent='Sending...';btn.disabled=true;
+      setTimeout(()=>{
+        btn.textContent='Sent ✓';
+        form.reset();
+        notice.style.display='block';
+        setTimeout(()=>{ btn.textContent=old; btn.disabled=false; notice.style.display='none'; },1800);
+      },900);
+    });
+
+    // small hover tilt for the poster based on pointer position (disabled on touch devices)
+    const poster = document.querySelector('.poster');
+    const isTouch = ('ontouchstart' in window) || navigator.maxTouchPoints>0;
+    if(!isTouch && poster){
+      poster.addEventListener('pointermove', (e)=>{
+        const r = poster.getBoundingClientRect();
+        const cx = r.left + r.width/2;
+        const cy = r.top + r.height/2;
+        const dx = (e.clientX - cx)/r.width;
+        const dy = (e.clientY - cy)/r.height;
+        poster.style.transform = `perspective(900px) rotateX(${dy*6}deg) rotateY(${dx*10}deg)`;
+      });
+      poster.addEventListener('pointerleave', ()=>{ poster.style.transform='none'; });
+    }
+
+    // CTA buttons: trailer modal and scroll-to-updates
+    const trailerBtn = document.getElementById('watch-trailer');
+    const updatesBtn = document.getElementById('get-updates');
+    const modal = document.getElementById('trailerModal');
+    const closeBtn = document.getElementById('closeTrailer');
+    const iframe = document.getElementById('trailerFrame');
+
+    // Replace this with your YouTube embed URL (autoplay disabled by default)
+    const trailerURL = 'https://www.youtube.com/embed/VIDEO_ID?rel=0';
+
+    function openModal(){
+      iframe.src = trailerURL;
+      modal.style.visibility='visible';
+      modal.style.opacity='1';
+      modal.setAttribute('aria-hidden','false');
+      // trap focus
+      closeBtn.focus();
+    }
+    function closeModal(){
+      modal.style.opacity='0';
+      modal.style.visibility='hidden';
+      modal.setAttribute('aria-hidden','true');
+      iframe.src = '';
+    }
+
+    trailerBtn.addEventListener('click', ()=> openModal());
+    updatesBtn.addEventListener('click', ()=>{ document.getElementById('updates').scrollIntoView({behavior:'smooth'}); });
+    closeBtn.addEventListener('click', ()=> closeModal());
+    modal.addEventListener('click',(e)=>{ if(e.target===modal) closeModal(); });
+    document.addEventListener('keydown',(e)=>{ if(e.key === 'Escape') closeModal(); });
+
+    // Accessibility: reduce motion for animated SVGs if user prefers
+    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+      document.querySelectorAll('animate').forEach(a=>a.remove());
+    }
+
+  </script>
+</body>
+</html>
